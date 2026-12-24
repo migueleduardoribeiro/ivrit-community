@@ -1,0 +1,13 @@
+*.p12
+*.dpapi
+*.key
+*.apk
+node_modules/
+__pycache__/
+.env
+.venv/
+*.jks
+*.pem
+*.db
+.env.*
+*.keystore

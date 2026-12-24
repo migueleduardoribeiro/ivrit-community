@@ -1,0 +1,19 @@
+[Unit]
+Description=Ivrit Hebrew vowels and speech
+After=network.target
+[Service]
+DynamicUser=yes
+StateDirectory=ivrit
+#LoadCredential=tts:/etc/ivrit.key
+WorkingDirectory=/opt/ivrit/server
+Environment=PYTHONPATH=/opt/ivrit/deps OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=/usr/bin/python3 -B api.py
+MemoryMax=192M
+CPUQuota=60%
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

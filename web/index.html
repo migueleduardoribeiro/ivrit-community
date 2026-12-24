@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/ivrit.svg"><title>Ivrit · Tradutor de hebraico</title>
+<style>
+@font-face{font-family:Manrope;src:url(font.woff2)}*{box-sizing:border-box}body{margin:0;background:#f4f7fd;color:#12264b;font:15px Manrope,Arial,sans-serif}header{background:white;border-bottom:1px solid #dfe6f2}nav,main{margin:auto;width:min(1080px,91%)}nav,.row,.bar,button,.brand{display:flex;align-items:center;gap:10px}nav{height:78px;gap:22px}.brand{margin-right:auto;font-size:29px;letter-spacing:-1.5px;font-weight:850}.brand b{background:#2157dc;color:white;border-radius:12px 12px 12px 2px;width:38px;text-align:center;font: bold 30px/38px Arial}button,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:8px;font-weight:700;font-size:14px;border-radius:9px;justify-content:center}button:hover{background:#e9effe;color:#164ad0}button:disabled{opacity:.5;cursor:default}button:focus-visible,textarea:focus-visible{outline:2px solid #5384ff;outline-offset:2px}svg{width:20px;height:20px;flex:none}.hero{position:relative;padding:61px 0 39px}h1{font-size:clamp(32px,4vw,47px);letter-spacing:-2px;margin:0 0 9px;line-height:1.2}p{margin:0;color:#536580;line-height:1.6}.hero p{font-size:17px}.city{width:46%;height:auto;position:absolute;bottom:-1px;right:0;z-index:-1}.panel{background:white;border:1px solid #d8e1f0;border-radius:21px;box-shadow:0 12px 34px #183a800c;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;position:relative}.side{display:flex;flex-direction:column;min-width:0}.side+.side{border-left:1px solid #dfe6f1}.bar{height:69px;border-bottom:1px solid #e3e9f3;padding:0 28px;font-size:17px;font-weight:800}.bar svg{width:29px;height:21px;border-radius:4px;box-shadow:0 0 0 1px #0001}.arrow{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#f1f5ff;border:1px solid #dae4fb;border-radius:50%;padding:8px;color:#285edb;display:flex}.side+.side .bar{padding-left:39px}.box{padding:24px 28px;flex:1;display:flex;flex-direction:column;gap:17px;min-height:303px}.entry{flex:1;display:flex;align-items:start;gap:6px}textarea{border:none;resize:none;flex:1;min-width:0;height:100%;min-height:145px;padding:0;font-size:25px;line-height:1.5;font-weight:550}#clear,.copy{color:#607390}.row{justify-content:space-between}small,.note{font-size:13px;color:#5b6c89}#translate{background:#2157dc;color:white;padding:14px 25px;font-size:16px;border-radius:12px}#translate:hover{background:#1744b3}.result{align-items:flex-start;flex:1}#he{font:38px/1.45 Arial;flex:1;overflow-wrap:anywhere;white-space:pre-wrap}.read{padding:18px 20px;border-radius:14px;background:#edf3ff;color:#174bbf}.read .row{font-weight:800;justify-content:start;gap:9px}.read .copy{margin-left:auto;color:inherit;padding:4px}#pt{font-size:24px;font-weight:700;overflow-wrap:anywhere;margin-top:6px;white-space:pre-wrap}#extra{font-size:14px;margin-top:10px;white-space:pre-line}#extra:empty{display:none}h2{font-size:19px;margin:32px 0 15px;letter-spacing:-.5px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{background:white;border:1px solid #d6e0ef;border-radius:30px;padding:10px 17px}.chips button:hover{border-color:#225ada}.note{margin:28px 0 40px}dialog{border:0;border-radius:18px;padding:26px;width:min(490px,92%);color:inherit}dialog::backdrop{background:#0e204966}dialog h2{margin:0}dialog p{margin:14px 0}#items button{width:100%;justify-content:space-between;text-align:left;border-bottom:1px solid #dae4f5;overflow-wrap:anywhere}#items span{flex:1}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}#status{color:#9c4013}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142d57;color:white;padding:12px 20px;border-radius:12px}[hidden]{display:none!important}
+@media(max-width:940px){.city{width:36%}.hero p{max-width:62%}}
+@media(max-width:740px){nav{height:65px;gap:2px}.brand{font-size:24px}nav button{font-size:12px;gap:5px;padding:7px}.hero{padding:30px 0 23px}.hero p{font-size:14px;max-width:none}.city,.arrow{display:none}.panel{display:block}.side+.side{border:0;border-top:1px solid #dae3f3}.bar,.side+.side .bar{padding:0 19px;height:52px;font-size:15px}.box{min-height:0;padding:16px 19px;gap:11px}textarea{min-height:80px;height:88px;font-size:21px}#translate{padding:11px 19px;font-size:14px}#he{font-size:31px}#pt{font-size:21px}.read{padding:12px 15px}.chips button{padding:8px 12px}h2{margin:22px 0 12px}}
+.listen{display:flex;justify-content:flex-end;gap:6px;align-items:center}.listen button{color:#164ac3;background:#eaf1ff;padding:9px 14px}.listen button:hover{background:#dce7ff}#speed{min-width:58px}.result{min-height:52px}#status{font-size:14px}.box{min-height:328px}textarea{font-family:Manrope,Arial,sans-serif} @media(max-width:740px){.box{min-height:0}.result{min-height:42px}.listen button{font-size:14px;padding:8px 13px}.hero{padding:18px 0}.hero p{font-size:13px}.hero h1{margin-bottom:4px}nav{height:56px}textarea{height:68px;min-height:68px}.box{padding:13px 16px}.bar,.side+.side .bar{height:45px}}@media(max-width:380px){nav button svg{display:none}nav button{padding:6px}.brand{gap:6px;font-size:21px}h1{font-size:28px}}</style><link rel="stylesheet" href="/study.css">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="book" d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/>
+<path id="clock" d="M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L15 14"/>
+<path id="arr" d="M3 12H21M14 5L21 12L14 19"/>
+<path id="x" d="M5 5L19 19M19 5L5 19"/>
+<g id="copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 5 15"/></g>
+<path id="wave" d="M2 10V14M6 6V18M10 2V22M14 7V17M18 5V19M22 10V14"/>
+</defs></svg>
+<header><nav><div class="brand"><b>א</b>Ivrit</div><button id="studyBtn">Bíblia Strong</button><button id="historyBtn" data-i="clock">Histórico</button><button id="help" data-i="book">Guia de leitura</button></nav></header>
+<main><div class="hero"><h1>Tradutor de hebraico</h1><p>Traduza, leia a pronúncia e ouça em hebraico.</p>
+<svg class="city" viewBox="0 0 500 170" fill="none" aria-hidden="true">
+<circle cx="329" cy="84" r="53" fill="#ffcf67"/>
+<path fill="#dae6ff" d="M0 170Q91 98 169 119T300 112Q401 49 500 119V170"/>
+<g stroke="#527aca" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<path d="M94 66q7-1 11 6 1-8 11-10m76-16q7 0 10 6 3-8 12-8m-62 38q6-1 9 4 3-6 9-6" />
+<path fill="#f4f7fd" d="M28 170v-20h26v-13h21v-9h20v11h18v-30h19V98h29v19h29v-11h9V75h-3v-5h4V54l5-14 6 14v16h4v5h-3v39h28v-12h19v30h96v-22h24V94h25v15h20v20h26v20h31v21"/>
+<path d="M201 55h9m-10 15h11m-12 5h13m-7-16v6m0 16v11m-68 13v6m8-6v6m8-6v6m235-9v6m8-6v6"/>
+<path fill="#abc7ff" d="M255 105Q255 74 297 58Q339 74 339 105Z"/>
+<path d="M297 58V43m-3 0h6m-3 15q-24 16-24 47m24-47q24 16 24 47m-24-47v47"/>
+<path fill="#edf4ff" d="M251 105h92v20l15 7v38H236v-38l15-7Z"/>
+<path d="M251 125h92m-107 7h122m-122 6h122m-97-26v7m12-7v7m12-7v7m12-7v7m12-7v7m12-7v7m12-7v7"/>
+<path fill="#c8dcff" d="M65 170v-15h31v-9h33v-15h44v8h21v-12h19v26h44v-8h16v25m48 0v-20h30v-8h17v-23h31v15h20v19h29v17"/>
+<path d="M142 170v-15a8 8 0 0 1 16 0v15m217-43v6m8-6v6m8-6v6m-283 20v5m8-5v5m63-11v6m8-6v6m15-17v6m128 16v5m9-5v5"/>
+<path fill="#729ced" d="M50 170q-8-23 6-61 12 38 3 61m108 0q-10-24 7-82 12 54 3 82m253 0q-11-30 6-90 15 56 4 90m7 0q-7-19 9-61 10 40 1 61"/>
+</g></svg></div>
+<div class="panel"><section class="side"><div class="bar"><svg viewBox="0 0 30 21"><path fill="#009b50" d="M0 0H30V21H0Z"/><path fill="#ffdf32" d="M2 10.5L15 2 28 10.5 15 19Z"/><circle cx="15" cy="10.5" r="5" fill="#143484"/><path stroke="white" fill="none" d="M10 9Q15 8 20 13"/></svg>Português (Brasil)</div>
+<div class="box"><div class="entry"><textarea id="source" aria-label="Texto em português" placeholder="Digite em português…" maxlength="240">Olá, tudo bem?</textarea><button id="clear" aria-label="Limpar texto" data-i="x"></button></div><div class="row"><small id="count"></small><button id="translate">Traduzir <span data-i="arr"></span></button></div></div></section>
+<span class="arrow" data-i="arr"></span>
+<section class="side"><div class="bar"><svg viewBox="0 0 30 21"><path fill="white" d="M0 0H30V21H0Z"/><path stroke="#1552ce" stroke-width="2.5" d="M0 3H30M0 18H30"/><path stroke="#1552ce" fill="none" d="M15 5.5L19.3 13H10.7ZM15 15.5L19.3 8H10.7Z"/></svg>Hebraico</div>
+<div class="box" aria-live="polite"><div class="row result"><button class="copy" data-target="he" aria-label="Copiar hebraico" data-i="copy"></button><div id="he" lang="he" dir="rtl"></div></div><p id="status" hidden></p><div class="listen"><button id="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg><span id="listenText">Ouvir</span></button><button id="speed" aria-label="Velocidade da pronúncia">1×</button></div><div class="read"><div class="row"><span data-i="wave"></span>Como se pronuncia<button class="copy" data-target="pt" aria-label="Copiar pronúncia" data-i="copy"></button></div><div id="pt"></div><div id="extra"></div></div></div></section></div>
+<h2>Frases do dia a dia</h2><div class="chips"></div>
+<p class="note">A pronúncia é aproximada. Frases novas usam o MyMemory e o servidor deste site. Ao ouvir, o hebraico é enviado ao Google Cloud. Evite dados pessoais.</p></main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button id="closeBtn" data-i="x" aria-label="Fechar"></button></div><div id="items"></div>
+<div id="guide"><p>Leia o hebraico da direita para a esquerda. Leia a pronúncia da esquerda para a direita, como em português.</p>
+<p><b>Sh</b> soa como o “ch” de chuva. Em <b>shalôm</b> (שלום), pronuncie o “m” final fechando os lábios, sem nasalizar o “ô”.</p>
+<p><b>Kh</b> representa um som de garganta, parecido com o “r” forte de rua. <b>H</b> indica um sopro leve. <b>Ts</b> soa como em pizza.</p>
+<p>Nas frases prontas, o acento ajuda a localizar a sílaba forte. Nas traduções automáticas, o modelo estima as vogais e a sílaba forte pode ficar sem marcação. Nomes, números e termos estrangeiros podem manter a escrita original.</p>
+<p>Algumas formas mudam conforme quem fala ou ouve. Experimente “Eu te amo” para ver as quatro combinações.</p>
+<p>Toque em Ouvir para escutar a voz em hebraico. Alterne entre 1× e 0,75× para praticar. O histórico guarda até 20 traduções neste navegador. A voz do Google Cloud tem teto compartilhado de 50 mil caracteres em 33 dias. O serviço de tradução tem <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener">limite diário</a>.</p>
+<details><summary>Créditos e licenças</summary><p>MyMemory · Nakdimon 2.0 · ONNX Runtime · Manrope</p><a href="/manrope.txt">Manrope</a> · <a href="/nakdimon.txt">Nakdimon</a></details></div></dialog><div id="toast" role="status" hidden></div>
+<section id="study" hidden>
+ <div class="studyTitle"><h1>Bíblia de Strong</h1><button id="credits">Fontes e leitura</button></div>
+ <div class="reading">
+  <div class="choose">
+   <label>Livro<select id="bookPick" aria-label="Livro"></select></label>
+   <label>Capítulo<select id="chapterPick" aria-label="Capítulo"></select></label>
+   <label>Versículo<select id="versePick" aria-label="Versículo"></select></label>
+   <button id="before" aria-label="Capítulo anterior">‹</button><button id="after" aria-label="Próximo capítulo">›</button>
+  </div>
+  <div class="studyInfo"><span>Toque em uma palavra hebraica para ver o significado.</span><button class="changeRate" aria-label="Velocidade de leitura">1×</button></div>
+  <div id="lines"></div>
+  <button id="more">Próximo capítulo →</button>
+ </div>
+</section>
+<dialog id="info"><div class="row"><h2 id="lexTitle">Palavra</h2><button aria-label="Fechar" id="doneStudy" data-i="x"></button></div><div id="definition"></div>
+<div id="sources" hidden>
+<p>Os 39 livros do Antigo Testamento usam a numeração da Bíblia Livre. Há trechos em aramaico. A pronúncia escrita aproxima os sons para brasileiros. A voz é sintética, com pronúncia israelense moderna. Para יהוה usamos a leitura tradicional Adonái e, em H3069, Elohim.</p>
+<p>Os números de Strong identificam o vocábulo de origem. Letras após o número distinguem sentidos. O significado é uma referência geral e pode não corresponder à forma flexionada. Partículas sem número aparecem identificadas à parte.</p>
+<p><b>Português</b> · <a target="_blank" rel="noopener" href="https://ebible.org/porbr2018/copyright.htm">Bíblia Livre, edição Textus Receptus</a>, © 2018 Diego Santos, Mario Sérgio e Marco Teles. <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>. Removemos notas e formatação e juntamos títulos de salmos ao primeiro versículo.</p>
+<p><b>Texto original</b> · Westminster Leningrad Codex, domínio público. Lemas, numeração e análise da <a target="_blank" rel="noopener" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a>, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adaptamos a divisão dos versículos, priorizamos a leitura tradicional onde disponível e retiramos sinais de cantilação. Em Neemias 7:68, ausente nessa base hebraica, mostramos o paralelo de Esdras 2:66.</p>
+<p><b>Vocabulário</b> · Glosas de <a target="_blank" rel="noopener" href="https://STEPBible.github.io/STEPBible-Data/">Tyndale House, Cambridge e STEPBible.org</a> (TBESH, CC BY 4.0). Tradução automática local com ajustes manuais. Nomes próprios podem manter a forma inglesa. Consulte a glosa original ao tocar na palavra.</p>
+<p>O texto não usa a API de tradução. Apenas ao tocar em Ouvir o trecho é enviado ao Google Cloud, se o áudio ainda não estiver no cache deste dispositivo.</p>
+</div></dialog>
+<script src="/app.js"></script><script src="/study.js"></script></html>
