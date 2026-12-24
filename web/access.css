@@ -1,0 +1,9 @@
+#accessBar{display:flex;align-items:center;justify-content:space-between;max-width:1060px;margin:auto;padding:5px 16px;font-size:13px;color:#405783}
+#accessBar button,#accessBox button{color:#174bbf;background:#e4edff;border-radius:10px;padding:8px 12px;font-size:14px}
+#accessBar #demoInfo{background:none;padding-left:0}
+#accessBox{width:min(440px,94%);padding:22px;line-height:1.55;color:#12264b}
+#accessBox h2{font-size:19px;margin:0}
+#accessBox a{color:#164ac3;font-weight:800;text-decoration:underline}
+#loginForm input{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #b8cae9;border-radius:10px;font:16px inherit;margin:5px 0 12px}
+#loginForm button{background:#2157dc;color:white;width:100%;padding:12px}
+#loginMsg{color:#9c4013}
