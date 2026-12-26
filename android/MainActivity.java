@@ -11,11 +11,24 @@ public class MainActivity extends Activity {
   super.onCreate(state);
   getWindow().setStatusBarColor(0xff204cbe);
   web=new WebView(this);
-  setContentView(web);
-  if(Build.VERSION.SDK_INT>=35) web.setOnApplyWindowInsetsListener((v,i)->{
-    android.graphics.Insets s=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
-    v.setPadding(s.left,s.top,s.right,s.bottom);return i;
-  });
+  if(Build.VERSION.SDK_INT>=35){
+   // Resize the WebView itself so its entire viewport stays clear of system UI.
+   FrameLayout frame=new FrameLayout(this);
+   frame.setBackgroundColor(0xfff4f7fd);
+   frame.addView(web,FrameLayout.LayoutParams.MATCH_PARENT,FrameLayout.LayoutParams.MATCH_PARENT);
+   frame.setOnApplyWindowInsetsListener((v,insets)->{
+    android.graphics.Insets safe=insets.getInsets(WindowInsets.Type.systemBars()
+      |WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
+    v.setPadding(safe.left,safe.top,safe.right,safe.bottom);
+    return WindowInsets.CONSUMED;
+   });
+   setContentView(frame);
+   int light=WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+     |WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+   getWindow().getInsetsController().setSystemBarsAppearance(light,light);
+  }else{
+   setContentView(web);
+  }
   CookieManager.getInstance().setAcceptCookie(true);
   WebSettings w=web.getSettings();
   w.setJavaScriptEnabled(true);w.setDomStorageEnabled(true);
