@@ -16,6 +16,7 @@ public class MainActivity extends Activity {
     android.graphics.Insets s=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
     v.setPadding(s.left,s.top,s.right,s.bottom);return i;
   });
+  CookieManager.getInstance().setAcceptCookie(true);
   WebSettings w=web.getSettings();
   w.setJavaScriptEnabled(true);w.setDomStorageEnabled(true);
   w.setMediaPlaybackRequiresUserGesture(false);
@@ -45,7 +46,7 @@ public class MainActivity extends Activity {
   new AlertDialog.Builder(this).setTitle("Ivrit").setMessage("Não foi possível abrir o tradutor. Confira a internet e tente novamente.")
    .setPositiveButton("Tentar novamente",(d,i)->web.loadUrl(HOME)).setNegativeButton("Sair",(d,i)->finish()).show();
  }
- protected void onPause(){web.evaluateJavascript("window.stopVoice && stopVoice()",null);web.onPause();super.onPause();}
+ protected void onPause(){CookieManager.getInstance().flush();web.evaluateJavascript("window.stopVoice && stopVoice()",null);web.onPause();super.onPause();}
  protected void onResume(){super.onResume();web.onResume();}
  protected void onDestroy(){web.destroy();super.onDestroy();}
 }

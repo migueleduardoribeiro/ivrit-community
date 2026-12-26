@@ -24,7 +24,7 @@ Invoke-BuildTool jar @('cf',"$build/classes.jar",'-C',"$build/classes",'.')
 Invoke-BuildTool "$Tools/d8.bat" @('--release','--min-api','26','--lib',$jar,'--output',"$build/dex","$build/classes.jar")
 Invoke-BuildTool jar @('uf',"$build/base.apk",'-C',"$build/dex",'classes.dex')
 Invoke-BuildTool "$Tools/zipalign.exe" @('-f','4',"$build/base.apk","$build/aligned.apk")
-$apk="$Output/outputs/Ivrit-1.0.apk"
+$apk="$Output/outputs/Ivrit-1.1.apk"
 $env:IVRIT_PASS=[Net.NetworkCredential]::new('',(Get-Content $pwdFile | ConvertTo-SecureString)).Password
 try{Invoke-BuildTool "$Tools/apksigner.bat" @('sign','--ks',$store,'--ks-pass','env:IVRIT_PASS','--v4-signing-enabled','false','--out',$apk,"$build/aligned.apk")}finally{Remove-Item Env:IVRIT_PASS}
 Invoke-BuildTool "$Tools/apksigner.bat" @('verify','--verbose',$apk)

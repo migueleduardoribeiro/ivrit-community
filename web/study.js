@@ -11,6 +11,20 @@ function elem(tag,value,cls){
 function action(t,f,cls){
  const b=elem('button',t,cls);b.onclick=f;return b
 }
+function pairWords(ws, verseId, context){
+ const out=elem('div',null,'wordPairs')
+ ws.forEach(([hebrew,,pronunciation],i)=>{
+  const pair=elem('div',null,'wordPair'); pair.dataset.reading=`v${verseId}-${i}`
+  const word=action(hebrew,()=>{selectPair(out,i);details(ws[i],context,i)},'wordPairHebrew'); word.lang='he';word.dir='rtl';word.dataset.index=i
+  const sound=action(pronunciation,()=>selectPair(out,i),'wordPairPronunciation');sound.dataset.index=i
+  pair.append(word,sound);out.append(pair)
+ })
+ return out
+}
+function selectPair(he,i){
+ document.querySelectorAll('.wordPair.active').forEach(a=>a.classList.remove('active'))
+ he.querySelectorAll('.wordPair')[i]?.classList.add('active')
+}
 async function read(k){
  const r=await fetch('/text/'+k+'.json')
  if(!r.ok)throw Error()
@@ -62,7 +76,27 @@ function playButton(text,key){
  },'say')
  b.dataset.idle=idle;return b
 }
-function details(w){
+const notes={
+ '430':'Elohím tem forma plural. Pode indicar o Deus de Israel ou vários deuses. Observe se o verbo está no singular ou no plural e de quem a passagem fala.',
+ '853':'Esta partícula introduz um objeto direto definido, como um nome próprio ou algo identificado pelo artigo. Em português, normalmente fica implícita.',
+ '7225':'Pode indicar início, primeira parte ou primícias de uma colheita. A palavra que vem em seguida ajuda a identificar o que começa ou o que é oferecido.',
+ '1254a':'Criar ou trazer à existência. Observe quem realiza a ação e o que é criado.',
+ '8064':'Pode designar o céu visível ou os céus como domínio divino. A forma hebraica admite tradução no singular ou no plural.',
+ '776':'Pode indicar a terra inteira, uma região, um país ou o chão. O contraste com céu ou mar ajuda a distinguir esses usos.',
+ '7307':'Pode expressar vento, sopro ou espírito. Observe se a passagem descreve o movimento do ar, a vida ou a ação divina.',
+ '1961':'Pode expressar ser, estar, tornar-se ou acontecer. O contexto distingue um estado de uma mudança.',
+ '6440':'Além de rosto, pode indicar superfície ou presença. Em combinação com preposições, pode equivaler a “diante de”.'
+}
+const creation=[
+ 'O prefixo בְּ indica “em”. Com “princípio”, forma a expressão “no princípio”, que situa a ação de criar.',
+ 'Bará está na terceira pessoa do singular, “criou”. O sujeito aparece logo depois, Elohím.',
+ 'Aqui, o verbo bará (“criou”) está no singular. Por isso, a tradução usa “Deus”, sujeito da criação dos céus e da terra.',
+ 'Aqui, et introduz “os céus”, o primeiro objeto de “criou”.',
+ 'O artigo הַ identifica “os céus”. Junto com “a terra”, a expressão abrange toda a criação.',
+ 'O prefixo וְ significa “e”. A partícula et introduz “a terra”, segundo objeto de “criou”. Na tradução, só o “e” aparece separado.',
+ 'O artigo הָ corresponde a “a”. Em par com “os céus”, “a terra” completa a descrição do que Deus criou.'
+]
+function details(w,{rows,ref,b,c,i},index){
  silence()
  const [h,k,pron]=w,[lemma,gloss,en]=dict[k]||[h,'Sem glosa disponível','']
  id('sources').hidden=true;id('definition').hidden=false
@@ -70,7 +104,22 @@ function details(w){
  const panel=id('definition'),row=elem('div',null,'lexSound'),word=elem('b',h)
  word.lang='he';word.dir='rtl'
  row.append(word,elem('strong',pron),playButton(spoken(w),'w-'+k+'-'+h))
- panel.replaceChildren(row,elem('p',gloss,'meaning'),elem('p','Forma de dicionário  ·  '+lemma),elem('p','Glosa original  ·  '+en),elem('small','O sentido varia conforme o contexto. A forma do versículo pode incluir prefixos e sufixos.'))
+ panel.replaceChildren(row,elem('p',gloss,'meaning'))
+ const explanation=b==='Gen' && c===1 && i===0 ? creation[index] : null
+ if(explanation)panel.append(elem('p',explanation))
+ if(notes[k])panel.append(elem('p',notes[k]))
+ panel.append(elem('strong',ref),elem('p',rows[i][0]))
+ const matches=[]
+ rows.forEach(([,words],j)=>{
+  for(const [form,key,reading] of words)if(key===k)matches.push({form,reading,j})
+ })
+ if(matches.length>1 && /^\d/.test(k)){
+  panel.append(elem('strong',matches.length+' ocorrências neste capítulo'))
+  const other=matches.find(m=>m.j!==i && m.form!==h)||matches.find(m=>m.j!==i)
+  if(other)panel.append(elem('p','Compare com o versículo '+(other.j+1)+' · '+other.form+' ('+other.reading+')'),elem('p',rows[other.j][0]))
+ }
+ panel.append(elem('p','Forma de dicionário  ·  '+lemma))
+ if(en)panel.append(elem('small','Glosa original  ·  '+en))
  info.showModal();info.scrollTop=0
 }
 function numbers(s,n,val){
@@ -115,13 +164,12 @@ async function load(b,c,v){
   dict=glosses
   const frag=document.createDocumentFragment()
   rows.forEach(([meaning,ws],i)=>{
-   const a=elem('article',null,'verse'),bar=elem('div',null,'verseBar'),he=elem('div',null,'hebrew')
-   a.id='v'+(i+1);he.lang='he';he.dir='rtl'
+   const a=elem('article',null,'verse'),bar=elem('div',null,'verseBar')
+   a.id='v'+(i+1)
    const ref=name+' '+c+':'+(i+1)
    bar.append(elem('span',ref),playButton(ws.map(spoken).join(' '),ref))
-   for(const w of ws)he.append(action(w[0],()=>details(w)),' ')
-   const roman=ws.map(w=>w[2]).join(' ')
-   a.append(bar,he,elem('p',roman.charAt(0).toUpperCase()+roman.slice(1),'readingPT'),elem('p',meaning,'meaning'))
+   const pairs=pairWords(ws,i+1,{rows,ref,b,c,i})
+   a.append(bar,pairs,elem('p',meaning,'meaning'))
    if(b==='Neh'&&c===7&&i===67)a.append(elem('small','O hebraico e a pronúncia deste versículo vêm da passagem paralela de Esdras 2:66.'))
    frag.append(a)
   })
