@@ -149,7 +149,7 @@ function jump(){
 }
 async function load(b,c,v){
  silence();const ticket=++version
- lines.replaceChildren(elem('p','Abrindo a passagem…'));id('more').hidden=true
+ lines.replaceChildren(elem('p','Abrindo a passagem…'))
  try{
   books=books||await read('books')
   if(ticket!==version)return
@@ -159,6 +159,7 @@ async function load(b,c,v){
   numbers(chap,counts.length,c);c=+chap.value
   numbers(verse,counts[c-1],v)
   id('before').disabled=b==='Gen'&&c===1;id('after').disabled=b==='Mal'&&c===4
+  id('beforeEnd').disabled=id('before').disabled;id('afterEnd').disabled=id('after').disabled
   const [rows,glosses]=await Promise.all([read(b+c),dict||read('lex')])
   if(ticket!==version)return
   dict=glosses
@@ -173,7 +174,7 @@ async function load(b,c,v){
    if(b==='Neh'&&c===7&&i===67)a.append(elem('small','O hebraico e a pronúncia deste versículo vêm da passagem paralela de Esdras 2:66.'))
    frag.append(a)
   })
-  lines.replaceChildren(frag);id('more').hidden=id('after').disabled;jump()
+  lines.replaceChildren(frag);jump()
  }catch(e){
   console.error(e)
   if(ticket===version)lines.replaceChildren(elem('p','Não foi possível abrir a passagem.'),action('Tentar novamente',()=>load(b,c,v)))
@@ -200,7 +201,7 @@ id('credits').onclick=()=>{
  silence();id('lexTitle').textContent='Fontes e leitura';id('definition').hidden=true;id('sources').hidden=false
  info.showModal();info.scrollTop=0
 }
-id('before').onclick=()=>step(-1);id('after').onclick=id('more').onclick=()=>step(1)
+id('before').onclick=id('beforeEnd').onclick=()=>step(-1);id('after').onclick=id('afterEnd').onclick=()=>step(1)
 book.onchange=()=>load(book.value,1,1)
 chap.onchange=()=>load(book.value,chap.value,1)
 verse.onchange=()=>{silence();jump()}
