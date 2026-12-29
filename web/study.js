@@ -1,6 +1,7 @@
 (()=>{
 const id=x=>document.getElementById(x),book=id('bookPick'),chap=id('chapterPick'),verse=id('versePick'),lines=id('lines'),info=id('info'),root=id('study')
 let books,dict,version=0,voiceId=0,current,voiceURL,pace=1
+const combos=[]
 const audio=new Audio()
 function elem(tag,value,cls){
  const a=document.createElement(tag)
@@ -158,6 +159,7 @@ async function load(b,c,v){
   book.value=b;const [name,counts]=books[b]
   numbers(chap,counts.length,c);c=+chap.value
   numbers(verse,counts[c-1],v)
+  combos.forEach(x=>x.refresh())
   id('before').disabled=b==='Gen'&&c===1;id('after').disabled=b==='Mal'&&c===4
   const [rows,glosses]=await Promise.all([read(b+c),dict||read('lex')])
   if(ticket!==version)return
@@ -189,6 +191,7 @@ function switchMode(path){
  if(on){const [,b,c,v]=path.split('/');load(b,c,v)}
  else{version++;history.replaceState(null,'',location.pathname)}
 }
+if(window.ivritCombobox)for(const s of [book,chap,verse])combos.push(window.ivritCombobox.enhanceSelect(s))
 id('studyBtn').onclick=()=>{
  let path='#biblia/Gen/1/1'
  try{path=localStorage.ivritVerse||path}catch{}
