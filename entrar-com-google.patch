@@ -1,0 +1,66 @@
+--- a/index.html
++++ b/index.html
+@@ -22,6 +22,12 @@
+ <g id="icon-copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 5 15"/></g>
+ <path id="wave" d="M2 10V14M6 6V18M10 2V22M14 7V17M18 5V19M22 10V14"/>
+ <path id="user" d="M18 20v-2a4 4 0 0 0-4-4h-4a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
++<symbol id="google" viewBox="0 0 48 48">
++<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
++<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
++<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
++<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
++</symbol>
+ </defs></svg>
+ <header class="site-header">
+  <nav class="wrap" aria-label="Principal">
+@@ -99,14 +105,17 @@
+ <dialog id="accessBox" aria-labelledby="accessTitle">
+  <div class="dialog-header"><h2 id="accessTitle">Entrar no Ivrit</h2><button id="accessClose" aria-label="Fechar" data-i="x"></button></div>
+  <section id="signInView">
++  <div id="googleOptions" class="google-options">
++   <button id="googleLogin" type="button" class="action google-button"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#google"/></svg>Entrar com Google</button>
++   <a id="webLogin" class="action google-button" href="/?conta=entrar" hidden><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#google"/></svg>Entrar com Google no navegador</a>
++   <div class="auth-divider">ou</div>
++  </div>
+   <form id="loginForm" class="access-form">
+    <label>E-mail <input type="email" id="email" autocomplete="email" autocapitalize="none" required></label>
+    <label id="passwordField">Senha <input type="password" id="password" autocomplete="current-password" required></label>
+    <button id="submitLogin" class="action primary" type="submit">Entrar</button>
+   </form>
+   <div class="auth-alternatives">
+-   <button id="googleLogin" class="action secondary">Entrar com Google</button>
+-   <a id="webLogin" class="action secondary" href="/?conta=entrar" hidden>Entrar com Google no navegador</a>
+    <button id="switchReset" class="text-button">Esqueci a senha</button>
+    <button id="switchSignUp" class="text-button">Criar conta grátis</button>
+    <button id="backToLogin" class="text-button" hidden>Voltar para entrar</button>
+--- a/access.css
++++ b/access.css
+@@ -14,7 +14,13 @@
+   font-weight: 400;
+ }
+ .auth-alternatives { margin-top: .65rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem; }
+-.auth-alternatives .action { flex-basis: 100%; }
++.google-options { display: grid; }
++.google-button { gap: .6rem; padding-inline: .5rem; text-align: center; border-color: #747775; background: white; color: #1f1f1f; }
++.google-button:hover { background-color: #f3f5fb; }
++.google-button:disabled:hover { background-color: white; }
++.google-logo { width: 20px; height: 20px; }
++.auth-divider { display: flex; align-items: center; gap: .75rem; margin-block: .9rem .5rem; color: var(--muted); font-size: .875rem; }
++.auth-divider::before, .auth-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+ .text-button { padding-inline: .15rem; text-decoration: underline; text-underline-offset: .2em; }
+ .text-button:hover { background: transparent; color: var(--blue-hover); }
+ .subdued { color: var(--muted); font-size: .81rem; }
+--- a/access.js
++++ b/access.js
+@@ -159,8 +159,9 @@
+   password.autocomplete = signup ? 'new-password' : 'current-password';
+   password.value = '';
+   el('submitLogin').textContent = reset ? 'Enviar link de recuperação' : signup ? 'Criar conta' : 'Entrar';
+-  el('googleLogin').hidden = !login || embedded;
+-  el('webLogin').hidden = !login || !embedded;
++  el('googleOptions').hidden = !login;
++  el('googleLogin').hidden = embedded;
++  el('webLogin').hidden = !embedded;
+   el('switchReset').hidden = !login;
+   el('switchSignUp').hidden = !login;
+   el('legacyLogin').hidden = !login;
