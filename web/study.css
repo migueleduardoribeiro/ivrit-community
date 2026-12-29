@@ -21,3 +21,16 @@
 
 
 
+
+/* Combobox de busca sobre os selects de Livro, Capítulo e Versículo. */
+.choose label{position:relative}
+.combo{position:relative;min-width:0}
+.comboSource{display:none!important}
+.comboInput{width:100%;background:#f6f9ff;border:1px solid #d3dff2;border-radius:10px;font:700 16px Manrope,Arial;color:#143569;height:45px;padding:0 13px;min-width:0;box-sizing:border-box}
+.comboInput:focus{outline:2px solid #5384ff;outline-offset:1px}
+.comboList{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:min(320px,60vh);overflow:auto;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid #d3dff2;border-radius:12px;box-shadow:0 12px 30px #193b7a24;z-index:5}
+.comboList[hidden]{display:none}
+.comboOption,.comboEmpty{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;font:600 16px Manrope,Arial;color:#143569;cursor:pointer;user-select:none}
+.comboOption.active,.comboOption:hover{background:#e3edff}
+.comboEmpty{color:#546a89;cursor:default}
+@media(max-width:520px){.comboInput{height:50px;font-size:16px;padding:0 10px;border-radius:12px}}
